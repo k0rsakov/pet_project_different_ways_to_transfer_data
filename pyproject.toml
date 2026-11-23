@@ -7,7 +7,9 @@ authors = [
     { name = "k0rsakov", email = "korsakov.iyu@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "duckdb==2.0.0",
+]
 
 [project.scripts]
 pet-project-different-ways-to-transfer-data = "pet_project_different_ways_to_transfer_data:main"
