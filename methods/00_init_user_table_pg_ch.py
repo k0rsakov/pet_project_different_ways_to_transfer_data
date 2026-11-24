@@ -1,6 +1,14 @@
+import clickhouse_connect
 import duckdb
+from handles.ch_handles import reset_users_table
 
 con = duckdb.connect()
+clickhouse_client = clickhouse_connect.get_client(
+    host="localhost",
+    port=8123,
+    username="click",
+    password="click",
+)
 
 con.query(
     "ATTACH "
@@ -48,3 +56,7 @@ con.query(
        generate_series(1, getvariable('cnt_user'));
     """
 )
+
+con.close()
+
+reset_users_table(client=clickhouse_client)
