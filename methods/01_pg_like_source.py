@@ -43,4 +43,4 @@ result = clickhouse_client.command(
 	"""
 )
 
-print(result)
+print(f"🚅 Количество пользователей после трансфера в ClickHouse таблице:\n{result}")
