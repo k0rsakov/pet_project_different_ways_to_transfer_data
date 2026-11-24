@@ -1,5 +1,5 @@
 import clickhouse_connect
-from handles.ch_handles import reset_users_table
+from handles.ch_handles import get_current_state_users_table, reset_users_table
 
 clickhouse_client = clickhouse_connect.get_client(
     host="localhost",
@@ -29,18 +29,8 @@ clickhouse_client.command(
         """
 )
 
-result = clickhouse_client.command(
-    cmd="""
-	SELECT
-		date_trunc('day', created_at) AS dc,
-		count(id) AS cnt_user
-	FROM
-		users
-	WHERE
-		1=1
-	GROUP BY 1
-	ORDER BY 1
-	"""
-)
+result = get_current_state_users_table(client=clickhouse_client)
+
+clickhouse_client.close()
 
 print(f"🚅 Количество пользователей после трансфера в ClickHouse таблице:\n{result}")
