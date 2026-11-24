@@ -1,14 +1,9 @@
-import clickhouse_connect
 import duckdb
-from handles.ch_handles import reset_users_table
+from handles.ch_handles import get_clickhouse_client, reset_users_table
 
 con = duckdb.connect()
-clickhouse_client = clickhouse_connect.get_client(
-    host="localhost",
-    port=8123,
-    username="click",
-    password="click",
-)
+
+clickhouse_client = get_clickhouse_client()
 
 con.query(
     "ATTACH "

@@ -1,3 +1,4 @@
+import clickhouse_connect
 import pandas as pd
 from clickhouse_connect.driver.httpclient import HttpClient
 

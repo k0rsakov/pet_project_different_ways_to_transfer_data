@@ -1,16 +1,11 @@
-import clickhouse_connect
 from handles.ch_handles import (
+    get_clickhouse_client,
     get_current_state_users_table,
     reset_pg_source_users_table,
     reset_users_table,
 )
 
-clickhouse_client = clickhouse_connect.get_client(
-    host="localhost",
-    port=8123,
-    username="click",
-    password="click",
-)
+clickhouse_client = get_clickhouse_client()
 
 reset_users_table(client=clickhouse_client)
 

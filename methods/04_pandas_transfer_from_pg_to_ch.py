@@ -1,9 +1,12 @@
-import clickhouse_connect
 import pandas as pd
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
 
-from methods.handles.ch_handles import get_current_state_users_table, reset_users_table
+from methods.handles.ch_handles import (
+    get_clickhouse_client,
+    get_current_state_users_table,
+    reset_users_table,
+)
 
 SELECT_SQL = """
 SELECT
@@ -42,13 +45,7 @@ df_pg = pd.read_sql_query(
 
 print(f"Загружено строк: {len(df_pg)} из PostgreSQL")
 
-
-clickhouse_client = clickhouse_connect.get_client(
-    host="localhost",
-    port=8123,
-    username="click",
-    password="click",
-)
+clickhouse_client = get_clickhouse_client()
 
 reset_users_table(client=clickhouse_client)
 

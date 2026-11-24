@@ -1,14 +1,13 @@
 import clickhouse_connect
 import psycopg
 
-from methods.handles.ch_handles import get_current_state_users_table, reset_users_table
-
-clickhouse_client = clickhouse_connect.get_client(
-    host="localhost",
-    port=8123,
-    username="click",
-    password="click",
+from methods.handles.ch_handles import (
+    get_clickhouse_client,
+    get_current_state_users_table,
+    reset_users_table,
 )
+
+clickhouse_client = get_clickhouse_client()
 """
 PostgreSQL хранит timestamp без часового пояса, а ClickHouse хранит DateTime в UTC.
 Поэтому указываем время как UTC, чтобы не было сдвига на локальную таймзону.
