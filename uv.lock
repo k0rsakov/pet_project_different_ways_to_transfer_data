@@ -274,7 +274,7 @@ wheels = [
 [[package]]
 name = "pet-project-different-ways-to-transfer-data"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "clickhouse-connect" },
     { name = "duckdb" },
