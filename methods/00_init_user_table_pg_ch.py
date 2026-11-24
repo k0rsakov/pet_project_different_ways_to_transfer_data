@@ -12,13 +12,13 @@ con.query(
     "host=localhost "
     "port=2345 "
     "password=postgres' "
-    "AS db (TYPE postgres, SCHEMA 'public');"
+    "AS pg (TYPE postgres, SCHEMA 'public');"
 )
 
 con.query(
     """
-    DROP TABLE IF EXISTS db.users;
-    CREATE TABLE db.users
+    DROP TABLE IF EXISTS pg.users;
+    CREATE TABLE pg.users
     (
        id UUID PRIMARY KEY,
        created_at TIMESTAMP,
@@ -38,7 +38,7 @@ con.query(
 
     SET VARIABLE cnt_user = 1_000_000;
 
-    INSERT INTO db.users
+    INSERT INTO pg.users
     SELECT
        uuid() AS id,
        TIMESTAMP '2024-01-01' + to_seconds(CAST(floor(random() * date_diff('second', TIMESTAMP '2024-01-01', TIMESTAMP '2025-01-01')) AS BIGINT)) AS created_at,
