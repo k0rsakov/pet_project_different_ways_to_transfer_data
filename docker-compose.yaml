@@ -19,6 +19,7 @@ services:
     container_name: ch
     ports:
       - "8123:8123"
+      - "9009:9000"
     environment:
       CLICKHOUSE_USER: click
       CLICKHOUSE_PASSWORD: click
