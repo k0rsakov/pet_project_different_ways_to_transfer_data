@@ -87,7 +87,7 @@ def reset_pg_source_users_table(client: HttpClient) -> None:
 
 def get_current_state_users_table(client: HttpClient) -> pd.DataFrame:
     """
-        Получение актуального состояния по количеству строк в ClickHouse.
+    Получение актуального состояния по количеству строк в ClickHouse.
 
     :param client: Клиент ClickHouse.
     :return: Ничего не возвращает, выполняет SQL-код.
@@ -95,7 +95,7 @@ def get_current_state_users_table(client: HttpClient) -> pd.DataFrame:
     r = client.query_df(
         query="""
 		SELECT
-			date_trunc('day', created_at) AS dc,
+			date_trunc('day', created_at) AS date_day,
 			count(id) AS cnt_user
 		FROM
 			users
