@@ -3,7 +3,6 @@ import psycopg
 
 from methods.handles.ch_handles import get_current_state_users_table, reset_users_table
 
-
 clickhouse_client = clickhouse_connect.get_client(
     host="localhost",
     port=8123,
