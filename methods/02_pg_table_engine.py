@@ -1,5 +1,5 @@
 import clickhouse_connect
-from handles.ch_handles import reset_users_table, reset_pg_source_users_table
+from handles.ch_handles import reset_pg_source_users_table, reset_users_table
 
 clickhouse_client = clickhouse_connect.get_client(
     host="localhost",
@@ -17,7 +17,9 @@ result_pg_source_users_table = clickhouse_client.command(
     cmd="SELECT count() FROM pg_source_users"
 )
 
-print(f"💿 Количество пользователей в PostgreSQL table Engine pg_source_users:\n{result_pg_source_users_table}")
+print(
+    f"💿 Количество пользователей в PostgreSQL table Engine pg_source_users:\n{result_pg_source_users_table}"
+)
 
 
 clickhouse_client.command(
