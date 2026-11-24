@@ -1,9 +1,33 @@
-"""ClickHouse вспомогательные функции для методов переноса данных."""
-
+import pandas as pd
 from clickhouse_connect.driver.httpclient import HttpClient
 
 
-def reset_users_table(client) -> None:
+def get_clickhouse_client(
+    host: str = "localhost",
+    port: int = 8123,
+    username: str = "click",
+    password: str = "click",
+) -> HttpClient:
+    """
+    Функция для получения ClickHouse клиента.
+
+    Создаётся default-клиент для работы с ClickHouse через Docker.
+    В prod скрыть `password`.
+    :param host: Хост; default "localhost".
+    :param port: Порт; default 8123.
+    :param username: Логин; default "click".
+    :param password: Пароль; default "click".
+    :return:
+    """
+    return clickhouse_connect.get_client(
+        host=host,
+        port=port,
+        username=username,
+        password=password,
+    )
+
+
+def reset_users_table(client: HttpClient) -> None:
     """
     Пересоздаёт приёмную таблицу users в ClickHouse (DROP + CREATE).
 
@@ -29,7 +53,7 @@ def reset_users_table(client) -> None:
     )
 
 
-def reset_pg_source_users_table(client) -> None:
+def reset_pg_source_users_table(client: HttpClient) -> None:
     """
     Пересоздаёт таблицу-источник из PostgreSQL в ClickHouse (DROP + CREATE).
 
@@ -60,7 +84,7 @@ def reset_pg_source_users_table(client) -> None:
     )
 
 
-def get_current_state_users_table(client: HttpClient) -> list[str, str]:
+def get_current_state_users_table(client: HttpClient) -> pd.DataFrame:
     """
         Получение актуального состояния по количеству строк в ClickHouse.
 
