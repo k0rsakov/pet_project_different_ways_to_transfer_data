@@ -8,7 +8,9 @@ from methods.handles.ch_handles import (
     reset_users_table,
 )
 
-DIALECT_JAR = str(Path(__file__).resolve().parent / "spark_jars" / "clickhouse-dialect.jar")
+DIALECT_JAR = str(
+    Path(__file__).resolve().parent / "spark_jars" / "clickhouse-dialect.jar"
+)
 
 SELECT_SQL = """
 SELECT
@@ -46,7 +48,9 @@ spark = (
 
 # JDBC-драйверы (PostgreSQL/ClickHouse) берут таймзону из JVM по умолчанию (здесь MSK).
 # Ставим UTC, чтобы naive timestamp (timestamp without time zone) не сдвигался на 3 часа.
-spark._jvm.java.util.TimeZone.setDefault(spark._jvm.java.util.TimeZone.getTimeZone("UTC"))
+spark._jvm.java.util.TimeZone.setDefault(
+    spark._jvm.java.util.TimeZone.getTimeZone("UTC")
+)
 
 # Регистрируем диалект ClickHouse: без него Spark не знает тип UUID (Types.OTHER).
 jdbc_dialects_cls = getattr(spark._jvm.org.apache.spark.sql.jdbc, "JdbcDialects$")
