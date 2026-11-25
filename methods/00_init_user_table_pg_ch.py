@@ -52,6 +52,10 @@ con.query(
     """
 )
 
+print(f"🧑‍🧒 Таблица users в PostgreSQL загружена.")
+
 con.close()
 
 reset_users_table(client=clickhouse_client)
+
+clickhouse_client.close()
