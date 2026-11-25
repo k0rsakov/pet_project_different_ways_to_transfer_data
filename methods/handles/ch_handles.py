@@ -52,6 +52,7 @@ def reset_users_table(client: HttpClient) -> None:
         ORDER BY created_at
         """
     )
+    print("🫂 Таблица users в ClickHouse пересоздана")
 
 
 def reset_pg_source_users_table(client: HttpClient) -> None:
@@ -83,6 +84,8 @@ def reset_pg_source_users_table(client: HttpClient) -> None:
 		    )
 	        """
     )
+
+    print("🧑‍🧒 Таблица pg_source_users в ClickHouse пересоздана")
 
 
 def get_current_state_users_table(client: HttpClient) -> pd.DataFrame:
