@@ -1,15 +1,9 @@
-from pathlib import Path
-
 from pyspark.sql import SparkSession
 
 from methods.handles.ch_handles import (
     get_clickhouse_client,
     get_current_state_users_table,
     reset_users_table,
-)
-
-DIALECT_JAR = str(
-    Path(__file__).resolve().parent / "spark_jars" / "clickhouse-dialect.jar"
 )
 
 SELECT_SQL = """
@@ -33,64 +27,53 @@ PG_URL = "jdbc:postgresql://localhost:2345/postgres?user=postgres&password=postg
 CH_URL = "jdbc:clickhouse://localhost:8123/default?user=click&password=click"
 
 spark = (
-    SparkSession.builder.config("spark.jars", DIALECT_JAR)
+    SparkSession.builder.appName("transfer_data_from_pg_to_ch")
     .config(
         "spark.jars.packages",
-        "org.postgresql:postgresql:42.7.14,com.clickhouse:clickhouse-jdbc:0.11.2",
+        "org.postgresql:postgresql:42.7.14,com.clickhouse:clickhouse-jdbc-all:0.9.8",
     )
     .config("spark.sql.session.timeZone", "UTC")
-    # clickhouse-jdbc требует Guava >= 31, а Spark 3.5 грузит свою Guava 14.
-    # userClassPathFirst отдаёт приоритет загруженным jar перед jar'ами Spark.
-    .config("spark.driver.userClassPathFirst", "true")
-    .config("spark.executor.userClassPathFirst", "true")
     .getOrCreate()
 )
 
-# JDBC-драйверы (PostgreSQL/ClickHouse) берут таймзону из JVM по умолчанию (здесь MSK).
-# Ставим UTC, чтобы naive timestamp (timestamp without time zone) не сдвигался на 3 часа.
+"""
+PostgreSQL хранит timestamp без часового пояса, а ClickHouse хранит DateTime в UTC.
+Поэтому указываем время как UTC, чтобы не было сдвига на локальную таймзону.
+"""
 spark._jvm.java.util.TimeZone.setDefault(
     spark._jvm.java.util.TimeZone.getTimeZone("UTC")
 )
 
-# Регистрируем диалект ClickHouse: без него Spark не знает тип UUID (Types.OTHER).
-jdbc_dialects_cls = getattr(spark._jvm.org.apache.spark.sql.jdbc, "JdbcDialects$")
-jdbc_dialects = getattr(jdbc_dialects_cls, "MODULE$")
-jdbc_dialects.registerDialect(spark._jvm.clickhouse.ClickHouseDialect())
 
-df_pg = (
+# PostgreSQL -> Spark DataFrame
+df = (
     spark.read.format("jdbc")
-    .option("url", PG_URL)
-    .option("driver", "org.postgresql.Driver")
-    .option("query", SELECT_SQL)
+    .option(key="url", value=PG_URL)
+    .option(key="driver", value="org.postgresql.Driver")
+    .option(key="query", value=SELECT_SQL)
     .load()
 )
 
-print(f"Загружено строк: {df_pg.count()} из PostgreSQL")
+df.printSchema()
 
+print(f"\nКоличество строк в Spark DataFrame: {df.count()}")
+
+# Spark DataFrame -> ClickHouse
 clickhouse_client = get_clickhouse_client()
 
 reset_users_table(client=clickhouse_client)
-df_check = (
-    spark.read.format("jdbc")
-    .option("url", CH_URL)
-    .option("driver", "com.clickhouse.jdbc.ClickHouseDriver")
-    .option("dbtable", "users")
-    .load()
-)
-df_check.printSchema()
+
 (
-    df_pg.write.format("jdbc")
-    .option("url", CH_URL)
-    .option("driver", "com.clickhouse.jdbc.ClickHouseDriver")
-    .option("dbtable", "default.users")
+    df.write.format("jdbc")
+    .option(key="url", value=CH_URL)
+    .option(key="driver", value="com.clickhouse.jdbc.DriverV1")
+    .option(key="dbtable", value="default.users")
     .mode("append")
     .save()
 )
-
-spark.stop()
 
 result = get_current_state_users_table(client=clickhouse_client)
 
 clickhouse_client.close()
 
-print(f"🚅 Количество пользователей после трансфера в ClickHouse таблице:\n{result}")
+print(f"\n🚅 Количество пользователей после трансфера в ClickHouse таблице:\n{result}")
