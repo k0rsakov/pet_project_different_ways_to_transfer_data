@@ -40,7 +40,7 @@ total = 0
 with (
     psycopg.connect(
         host="localhost",
-        port=2345,
+        port=5432,
         user="postgres",
         password="postgres",
         dbname="postgres",

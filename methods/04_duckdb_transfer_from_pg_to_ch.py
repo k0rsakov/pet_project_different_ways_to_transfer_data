@@ -28,7 +28,7 @@ con.execute(
     "'dbname=postgres "
     "user=postgres "
     "host=localhost "
-    "port=2345 "
+    "port=5432 "
     "password=postgres' "
     "AS pg (TYPE postgres, SCHEMA 'public');"
 )
@@ -36,7 +36,7 @@ con.execute(
 con.execute(
     "ATTACH "
     "'host=localhost "
-    "port=9009 "
+    "port=9000 "
     "user=click "
     "password=click "
     "database=default' "

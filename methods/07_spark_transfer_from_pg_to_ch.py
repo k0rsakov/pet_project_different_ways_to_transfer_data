@@ -23,7 +23,7 @@ WHERE
     AND created_at < '2024-11-11'
 """
 
-PG_URL = "jdbc:postgresql://localhost:2345/postgres?user=postgres&password=postgres"
+PG_URL = "jdbc:postgresql://localhost:5432/postgres?user=postgres&password=postgres"
 CH_URL = "jdbc:clickhouse://localhost:8123/default?user=click&password=click"
 
 spark = (

@@ -10,7 +10,7 @@ con.query(
     "'dbname=postgres "
     "user=postgres "
     "host=localhost "
-    "port=2345 "
+    "port=5432 "
     "password=postgres' "
     "AS pg (TYPE postgres, SCHEMA 'public');"
 )
