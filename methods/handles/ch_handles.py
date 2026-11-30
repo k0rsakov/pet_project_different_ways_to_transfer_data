@@ -55,6 +55,30 @@ def reset_users_table(client: HttpClient) -> None:
     print("🫂 Таблица users в ClickHouse пересоздана")
 
 
+def get_current_state_users_table(client: HttpClient) -> pd.DataFrame:
+    """
+    Получение актуального состояния по количеству строк в ClickHouse.
+
+    :param client: Клиент ClickHouse.
+    :return: Ничего не возвращает, выполняет SQL-код.
+    """
+    r = client.query_df(
+        query="""
+		SELECT
+			date_trunc('day', created_at) AS date_day,
+			count(id) AS cnt_user
+		FROM
+			users
+		WHERE
+			1=1
+		GROUP BY 1
+		ORDER BY 1
+		"""
+    )
+
+    return r
+
+
 def reset_pg_source_users_table(client: HttpClient) -> None:
     """
     Пересоздаёт таблицу-источник из PostgreSQL в ClickHouse (DROP + CREATE).
@@ -86,27 +110,3 @@ def reset_pg_source_users_table(client: HttpClient) -> None:
     )
 
     print("🧑‍🧒 Таблица pg_source_users в ClickHouse пересоздана")
-
-
-def get_current_state_users_table(client: HttpClient) -> pd.DataFrame:
-    """
-    Получение актуального состояния по количеству строк в ClickHouse.
-
-    :param client: Клиент ClickHouse.
-    :return: Ничего не возвращает, выполняет SQL-код.
-    """
-    r = client.query_df(
-        query="""
-		SELECT
-			date_trunc('day', created_at) AS date_day,
-			count(id) AS cnt_user
-		FROM
-			users
-		WHERE
-			1=1
-		GROUP BY 1
-		ORDER BY 1
-		"""
-    )
-
-    return r
