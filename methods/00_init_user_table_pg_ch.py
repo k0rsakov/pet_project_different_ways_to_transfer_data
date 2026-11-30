@@ -52,7 +52,7 @@ con.query(
     """
 )
 
-print(f"🧑‍🧒 Таблица users в PostgreSQL загружена.")
+print("🧑‍🧒 Таблица users в PostgreSQL загружена.")
 
 con.close()
 
