@@ -7,6 +7,7 @@ from methods.handles.ch_handles import (
 )
 
 clickhouse_client = get_clickhouse_client()
+
 reset_users_table(client=clickhouse_client)
 
 con = duckdb.connect()
@@ -66,6 +67,7 @@ con.execute(
 con.close()
 
 result = get_current_state_users_table(client=clickhouse_client)
+
 clickhouse_client.close()
 
 print(f"🚅 Количество пользователей после трансфера в ClickHouse таблице:\n{result}")
