@@ -43,6 +43,11 @@ df_pg = pd.read_sql_query(
     con=pg_connection,
 )
 
+memory_usage_df_pg = df_pg.memory_usage(deep=True).sum() / 1024 ** 2
+
+# noinspection string-format
+print(f"DataFrame занимает {memory_usage_df_pg:.2f} MB")
+
 print(f"Загружено строк: {len(df_pg)} из PostgreSQL")
 
 clickhouse_client = get_clickhouse_client()
