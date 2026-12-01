@@ -1,3 +1,4 @@
+
 import uuid
 
 import polars as pl
@@ -44,7 +45,10 @@ df_pl = pl.read_database(
     connection=pg_connection,
 )
 
+memory_usage_df_pg = df_pl.estimated_size() / 1024**2
+
 print(f"Загружено строк: {df_pl.height} из PostgreSQL")
+print(f"Объем DataFrame: {memory_usage_df_pg:.2f} MB")
 print(df_pl.schema)
 
 # UUID -> FixedSizeBinary(16), как ожидает ClickHouse
