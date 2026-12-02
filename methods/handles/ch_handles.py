@@ -49,7 +49,7 @@ def reset_users_table(client: HttpClient) -> None:
 	        city String
         )
         ENGINE = MergeTree
-        ORDER BY created_at
+        ORDER BY id
         """
     )
     print("🫂 Таблица users в ClickHouse пересоздана")
